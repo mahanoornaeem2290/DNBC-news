@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DNBC Global News</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-navy: #001a33;
+            --secondary-navy: #06284d;
+            --accent-blue: #00c3ff;
+            --white: #ffffff;
+            --soft-bg: #f5f7fb;
+            --gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Roboto", sans-serif;
+            background: var(--soft-bg);
+            overflow-x: hidden;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ================= HEADER ================= */
+
+        .site-header {
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.60),
+                    rgba(0, 0, 0, 0.60)),
+                url('https://i.pinimg.com/1200x/73/55/73/73557310127ea42f0974d46ca5ec3e53.jpg');
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-main {
+            padding: 28px 0;
+        }
+
+        .logo-text {
+            font-size: 65px;
+            font-family: "Oswald", sans-serif;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            color: #dbe3ea;
+            letter-spacing: 1px;
+        }
+
+        /* SEARCH */
+
+        .search-bar {
+            position: relative;
+            max-width: 430px;
+            width: 100%;
+        }
+
+        .search-bar input {
+            width: 100%;
+            height: 52px;
+            border: none;
+            outline: none;
+            border-radius: 50px;
+            padding-left: 65px;
+            padding-right: 20px;
+            font-size: 15px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 8px;
+            top: 7px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00c3ff, #0077ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* ================= NAVBAR ================= */
+/* ================= NAVBAR ================= */
+
+.custom-navbar{
+
+    background:#001a33;
+
+    padding:12px 0;
+
+    border-top:1px solid rgba(255,255,255,0.05);
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.navbar-toggler{
+    border:none;
+    box-shadow:none !important;
+}
+
+/* NAV LINKS */
+
+.navbar-nav .nav-link{
+
+    color:#fff !important;
+
+    font-weight:600;
+
+    padding:10px 18px !important;
+
+    border-radius:30px;
+
+    transition:0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+
+    background: rgba(0, 195, 255, 0.15);
+
+    color: #00c3ff !important;
+
+    transform: translateY(-2px);}
+
+        .dropdown-menu {
+            background: #111;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .dropdown-item {
+            color: white;
+        }
+
+        .dropdown-item:hover {
+            background: var(--secondary-navy);
+            color: white;
+        }
+
+        /* ================= TOP BAR ================= */
+
+        .top-bar {
+            background: white;
+            border-bottom: 1px solid #ddd;
+            padding: 12px 0;
+        }
+
+        .top-bar-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* LOCATION */
+
+        .location-box {
+            background: var(--primary-navy);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .location-box i {
+            color: var(--accent-blue);
+        }
+
+        /* BREAKING */
+
+        .breaking-news {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            min-width: 250px;
+        }
+
+        .breaking-label {
+            background: #ff0033;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 5px;
+            margin-right: 15px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .breaking-news marquee {
+            font-weight: 600;
+            color: #222;
+        }
+
+        /* ================= NEWS SECTION ================= */
+
+        .news-section {
+            padding: 50px 0;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .main-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .main-card img {
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .main-card-content {
+            padding: 25px;
+        }
+
+        .main-card h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .main-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* SIDE NEWS */
+
+        .side-news {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .side-news:hover {
+            transform: translateY(-4px);
+        }
+
+        .side-news img {
+            width: 110px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .side-news h6 {
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* LIVE BOX */
+
+        .live-box {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 100%;
+        }
+
+        .live-header {
+            background: var(--primary-navy);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .live-content {
+            padding: 20px;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .live-item {
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .live-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .site-footer {
+            text-align: center;
+            background: linear-gradient(135deg,
+                    #031224,
+                    #0c325e);
+            color: #dbe3ea;
+            margin-top: 50px;
+        }
+
+        /* FOOTER TOP */
+
+        .footer-top {
+            padding: 60px 0 50px;
+        }
+
+        .site-footer h5 {
+            color: #fff;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        /* FOOTER LINKS */
+
+        .footer-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-list li {
+            margin-bottom: 10px;
+        }
+
+        .footer-list li a {
+            color: #d6d6d6;
+            transition: 0.3s ease;
+        }
+
+        .footer-list li a:hover {
+            color: #00c3ff;
+            padding-left: 4px;
+        }
+
+        /* SOCIAL ICONS */
+        .social-group {
+            margin-left: 70px;
+            display: flex;
+            gap: 12px;
+        }
+
+
+        .social-group a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+        }
+
+        .social-group a:hover {
+            background: #00c3ff;
+            color: #001a33;
+            transform: translateY(-3px);
+        }
+
+        .footer-column {
+            position: relative;
+        }
+
+        .footer-column:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+            background: linear-gradient(to bottom,
+                    transparent,
+                    rgba(0, 195, 255, 0.8),
+                    transparent);
+        }
+
+        /* FOOTER BOTTOM */
+
+        .footer-bottom {
+            background: #020d1c;
+            padding: 16px 0;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:992px) {
+
+            .header-main {
+                text-align: center;
+            }
+
+            .search-bar {
+                margin: auto;
+                margin-top: 20px;
+            }
+
+            .navbar-nav {
+                padding-top: 15px;
+                text-align: center;
+            }
+
+            .footer-column::after {
+                display: none;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .logo-text {
+                font-size: 42px;
+            }
+
+            .tagline {
+                font-size: 13px;
+            }
+
+            .main-card img {
+                height: 250px;
+            }
+
+            .top-bar-wrapper {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .breaking-news {
+                width: 100%;
+            }
+        }
+
+        @media(max-width:576px) {
+
+            .logo-text {
+                font-size: 34px;
+            }
+
+            .main-card h2 {
+                font-size: 22px;
+            }
+
+            .side-news {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .side-news img {
+                width: 100%;
+                height: 180px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+
+        <div class="header-main">
+
+            <div class="container">
+
+                <div class="row align-items-center gy-3">
+
+                    <div class="col-lg-6 text-lg-start text-center">
+
+                        <div class="logo-area">
+
+                            <h1 class="logo-text">DNBC</h1>
+
+                            <p class="tagline">Global News Network</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6 d-flex justify-content-lg-end justify-content-center">
+
+                        <div class="search-bar">
+
+                            <i class="fas fa-search search-icon"></i>
+
+                            <input type="text" placeholder="Search breaking news...">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= NAVBAR ================= -->
+
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+
+            <div class="container">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+
+                    <ul class="navbar-nav mx-auto gap-lg-3">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="home.html">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">World News</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Sports</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="bussiness.html">Business</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+
+                                Top Cities
+
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-dark">
+
+                                <li><a class="dropdown-item" href="newyork.html">New York</a></li>
+                                <li><a class="dropdown-item" href="london.html">London</a></li>
+                                <li><a class="dropdown-item" href="tokyo.html">Tokyo</a></li>
+                                <li><a class="dropdown-item" href="dubai.html">Dubai</a></li>
+                                <li><a class="dropdown-item" href="paris.html">Paris</a></li>
+
+                            </ul>
+
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="login.html">Login</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= TOP BAR ================= -->
+
+    <section class="top-bar">
+
+        <div class="container">
+
+            <div class="top-bar-wrapper">
+
+                <!-- LOCATION -->
+
+                <div class="location-box">
+
+                    <i class="fas fa-location-dot"></i>
+
+                    <span id="locationText">
+                        Detecting Location...
+                    </span>
+
+                </div>
+
+                <!-- BREAKING NEWS -->
+
+                <div class="breaking-news">
+
+                    <span class="breaking-label">
+                        BREAKING
+                    </span>
+
+                    <marquee scrollamount="6">
+
+                        Quantum Computing Breakthrough in Seoul •
+                        Global Markets Rally After Inflation Drop •
+                        NASA Announces New Mars Mission •
+                        AI Technology Reshaping Healthcare Industry •
+                        FIFA World Cup Qualifiers Reach Final Stage •
+                        International Climate Summit Begins This Week
+
+                    </marquee>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= NEWS SECTION ================= -->
+
+    <section class="news-section">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- MAIN CARD -->
+
+                <div class="col-lg-6">
+
+                    <div class="main-card">
+
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
+                            alt="Technology News">
+
+                        <div class="main-card-content">
+
+                            <h2>
+                                Major Technological Breakthrough Announced in Seoul
+                            </h2>
+
+                            <p>
+                                A leading tech consortium in South Korea has unveiled a revolutionary semiconductor
+                                architecture designed to improve artificial intelligence performance while reducing
+                                power consumption globally.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SIDE NEWS -->
+
+                <div class="col-lg-3">
+
+                    <div class="side-news">
+
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1000&auto=format&fit=crop"
+                            alt="Cyber Security">
+
+                        <div>
+
+                            <h6>
+                                Cyber Security Systems Upgraded Globally
+                            </h6>
+
+                            <small class="text-muted">
+                                DNBC Technology
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="side-news">
+
+                        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1000&auto=format&fit=crop"
+                            alt="Sports News">
+
+                        <div>
+
+                            <h6>
+                                Championship League Finals Scheduled for Next Month
+                            </h6>
+
+                            <small class="text-muted">
+                                DNBC Sports
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="side-news">
+
+                        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1000&auto=format&fit=crop"
+                            alt="Business">
+
+                        <div>
+
+                            <h6>
+                                Global Markets Experience Strong Economic Recovery
+                            </h6>
+
+                            <small class="text-muted">
+                                DNBC Business
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- LIVE UPDATES -->
+
+                <div class="col-lg-3">
+
+                    <div class="live-box">
+
+                        <div class="live-header">
+
+                            LIVE UPDATES
+
+                        </div>
+
+                        <div class="live-content">
+
+                            <div class="live-item">
+
+                                <strong>11:58 PM</strong>
+
+                                <p class="small mb-0">
+                                    NASA confirms successful trajectory for Mars exploration mission.
+                                </p>
+
+                            </div>
+
+                            <div class="live-item">
+
+                                <strong>10:45 PM</strong>
+
+                                <p class="small mb-0">
+                                    Stock markets reach record highs following AI announcements.
+                                </p>
+
+                            </div>
+
+                            <div class="live-item">
+
+                                <strong>09:15 PM</strong>
+
+                                <p class="small mb-0">
+                                    New electric vehicle charging stations approved in 50 cities.
+                                </p>
+
+                            </div>
+
+                            <div class="live-item">
+
+                                <strong>08:40 PM</strong>
+
+                                <p class="small mb-0">
+                                    International climate summit begins in Geneva this week.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-top">
+
+            <div class="row g-4">
+
+                <!-- COLUMN 1 -->
+
+                <div class="col-md-4 footer-column">
+
+                    <h5>Quick Links</h5>
+
+                    <ul class="footer-list">
+
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="index.html">World News</a></li>
+                        <li><a href="#">Sports</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- COLUMN 2 -->
+
+                <div class="col-md-4 footer-column">
+
+                    <h5>Categories</h5>
+
+                    <ul class="footer-list">
+
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="index.html">World</a></li>
+                        <li><a href="#">Sports</a></li>
+                        <li><a href="bussiness.html">Business</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- COLUMN 3 -->
+
+                <div class="col-md-4 footer-column">
+
+                    <h5>Follow Us</h5>
+
+                    <div class="social-group">
+                        <a href="https://www.facebook.com/">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/feed/">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 DNBC Global News Network — All Rights Reserved</p>
+
+        </div>
+
+    </footer>
+
+    <!-- ================= LOCATION SCRIPT ================= -->
+
+    <script>
+
+        function getLocation() {
+
+            const locationText =
+                document.getElementById("locationText");
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(
+
+                    function (position) {
+
+                        const latitude =
+                            position.coords.latitude.toFixed(2);
+
+                        const longitude =
+                            position.coords.longitude.toFixed(2);
+
+                        locationText.innerHTML =
+                            `Lat: ${latitude} | Lon: ${longitude}`;
+
+                    },
+
+                    function () {
+
+                        locationText.innerHTML =
+                            "Location Access Denied";
+
+                    }
+
+                );
+
+            } else {
+
+                locationText.innerHTML =
+                    "Geolocation Not Supported";
+
+            }
+
+        }
+
+        getLocation();
+
+    </script>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>add functionality in search bar like when you search all the news in my web show in bar and cities news too

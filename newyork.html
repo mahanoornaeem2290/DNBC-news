@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>New York News | DNBC Global News</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ================= NEW YORK PAGE ================= */
+
+        .city-banner {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+        }
+
+        .city-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .city-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                    rgba(0, 0, 0, 0.8),
+                    rgba(0, 0, 0, 0.3));
+            display: flex;
+            align-items: end;
+            padding: 50px;
+        }
+
+        .city-overlay h1 {
+            color: #fff;
+            font-size: 4rem;
+            font-weight: 800;
+        }
+
+        .city-overlay p {
+            color: #ddd;
+            max-width: 700px;
+        }
+
+        .latest-news {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .news-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-content span {
+            color: #020929;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .news-content h3 {
+            font-size: 1.4rem;
+            margin: 12px 0;
+            font-weight: 700;
+        }
+
+        .news-content p {
+            font-family:Georgia, 'Times New Roman', Times, serif;
+            color: #070505;
+            font-size: 15px;
+        }
+
+        .modal-content {
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .modal-body img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+        }
+
+        .modal-body p {
+            color: #ffffff;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        @media(max-width:768px) {
+
+            .city-banner {
+                height: 320px;
+            }
+
+            .city-overlay {
+                padding: 30px;
+            }
+
+            .city-overlay h1 {
+                font-size: 2.5rem;
+            }
+
+            .modal-body img {
+                height: 250px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+
+        <div class="header-main">
+
+            <div class="container">
+
+                <div class="row align-items-center gy-3">
+
+                    <div class="col-lg-6 text-lg-start text-center">
+
+                        <div class="logo-area">
+
+                            <h1 class="logo-text">DNBC</h1>
+
+                            <p class="tagline">Global News Network</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6 d-flex justify-content-lg-end justify-content-center">
+
+                        <div class="search-bar">
+
+                            <i class="fas fa-search search-icon"></i>
+
+                            <input type="text" placeholder="Search breaking news...">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- NAVBAR -->
+
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+
+            <div class="container">
+
+                <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbar">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbar">
+
+                    <ul class="navbar-nav mx-auto gap-lg-3">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="home.html">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">World News</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Sports</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="bussiness.html">Business</a>
+                        </li>
+
+                        <!-- DROPDOWN -->
+
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle active"
+                                href="#"
+                                id="citiesDropdown"
+                                role="button"
+                                data-bs-toggle="dropdown">
+
+                                Top Cities
+
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-dark">
+
+                                <li>
+                                    <a class="dropdown-item active"
+                                        href="newyork.html">
+
+                                        New York
+
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                        href="london.html">
+
+                                        London
+
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="tokyo.html">
+                                        Tokyo
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="dubai.html">
+                                        Dubai
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="paris.html">
+                                        Paris
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= LATEST NEWS ================= -->
+
+    <section class="latest-news">
+
+        <div class="container">
+
+            <div class="section-title text-center mb-5">
+
+                <h2>
+                    <i class="fa-solid fa-city"></i>
+                    Latest New York Headlines
+                </h2>
+
+                <p>
+                    Top trending stories from across the city
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- CARD 1 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="news-card"
+                        data-bs-toggle="modal"
+                        data-bs-target="#newsModal1">
+
+                        <img src="./images/newyork 1.jpg"
+                            alt="Times Square">
+
+                        <div class="news-content">
+
+                            <span>Politics</span>
+
+                            <h3>
+                                Mayor Announces New Smart City Project
+                            </h3>
+
+                            <p>
+                                New York officials introduce advanced AI traffic
+                                systems to improve transportation efficiency.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 2 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="news-card"
+                        data-bs-toggle="modal"
+                        data-bs-target="#newsModal2">
+
+                        <img src="./images/newyork 2.jpg"
+                            alt="Business">
+
+                        <div class="news-content">
+
+                            <span>Business</span>
+
+                            <h3>
+                                Wall Street Markets Reach New Highs
+                            </h3>
+
+                            <p>
+                                Financial experts predict strong economic growth
+                                following major investment announcements.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 3 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="news-card"
+                        data-bs-toggle="modal"
+                        data-bs-target="#newsModal3">
+
+                        <img src="./images/newyork 3.jpg"
+                            alt="Technology">
+
+                        <div class="news-content">
+
+                            <span>Technology</span>
+
+                            <h3>
+                                Tech Startups Expand Across Manhattan
+                            </h3>
+
+                            <p>
+                                New innovation hubs are attracting global
+                                investors and entrepreneurs to NYC.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 4 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="news-card"
+                        data-bs-toggle="modal"
+                        data-bs-target="#newsModal4">
+
+                        <img src="./images/newyork4.jpg"
+                            alt="Sports">
+
+                        <div class="news-content">
+
+                            <span>Sports</span>
+
+                            <h3>
+                                New York Teams Prepare for Championship
+                            </h3>
+
+                            <p>
+                                Fans across the city celebrate a successful
+                                season as playoffs approach.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 5 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="news-card"
+                        data-bs-toggle="modal"
+                        data-bs-target="#newsModal5">
+
+                        <img src="./images/newyork 5.jpg "
+                            alt="Education">
+
+                        <div class="news-content">
+
+                            <span>Education</span>
+
+                            <h3>
+                                Universities Launch AI Research Programs
+                            </h3>
+
+                            <p>
+                                Major institutions in New York are investing
+                                heavily in future technology education.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 6 -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="news-card"
+                        data-bs-toggle="modal"
+                        data-bs-target="#newsModal6">
+
+                        <img src="./images/newyork6.jpg"
+                            alt="Culture">
+
+                        <div class="news-content">
+
+                            <span>Culture</span>
+
+                            <h3>
+                                Broadway Events Attract Global Visitors
+                            </h3>
+
+                            <p>
+                                Tourism rises as cultural festivals and theatre
+                                events return across the city.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- MODAL 1 -->
+
+    <div class="modal fade"
+        id="newsModal1"
+        tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content bg-dark text-light border-0">
+
+                <div class="modal-header border-secondary">
+
+                    <h5 class="modal-title">
+                        Mayor Announces New Smart City Project
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <img src="./images/newyork 1.jpg"
+                        class="img-fluid rounded mb-4"
+                        alt="Politics">
+
+                    <p>
+                        New York City officials unveiled a major smart city
+                        initiative powered by AI-driven transportation systems.
+                    </p>
+
+                    <p>
+                        The project includes intelligent traffic monitoring,
+                        smart signals, and advanced emergency response systems
+                        designed to improve transportation efficiency.
+                    </p>
+
+                    <p>
+                        City leaders believe the initiative will modernize urban
+                        infrastructure and improve public safety across NYC.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL 2 -->
+
+    <div class="modal fade"
+        id="newsModal2"
+        tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content bg-dark text-light border-0">
+
+                <div class="modal-header border-secondary">
+
+                    <h5 class="modal-title">
+                        Wall Street Markets Reach New Highs
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <img src="./images/newyork 2.jpg"
+                        class="img-fluid rounded mb-4"
+                        alt="Business">
+
+                    <p>
+                        Wall Street markets surged following strong investor
+                        confidence and major corporate investment announcements.
+                    </p>
+
+                    <p>
+                        Analysts predict continued economic growth as technology
+                        and finance sectors continue expanding globally.
+                    </p>
+
+                    <p>
+                        Experts believe New York remains one of the world's most
+                        powerful financial centers.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL 3 -->
+
+    <div class="modal fade"
+        id="newsModal3"
+        tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content bg-dark text-light border-0">
+
+                <div class="modal-header border-secondary">
+
+                    <h5 class="modal-title">
+                        Tech Startups Expand Across Manhattan
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <img src="./images/newyork 3.jpg"
+                        class="img-fluid rounded mb-4"
+                        alt="Technology">
+
+                    <p>
+                        Manhattan continues to attract global technology
+                        startups and innovation-driven businesses.
+                    </p>
+
+                    <p>
+                        New AI hubs and digital research centers are generating
+                        employment opportunities across the city.
+                    </p>
+
+                    <p>
+                        Investors believe New York is becoming a major center
+                        for future technology development.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL 4 -->
+
+    <div class="modal fade"
+        id="newsModal4"
+        tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content bg-dark text-light border-0">
+
+                <div class="modal-header border-secondary">
+
+                    <h5 class="modal-title">
+                        New York Teams Prepare for Championship
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <img src="./images/newyork4.jpg"
+                        class="img-fluid rounded mb-4"
+                        alt="Sports">
+
+                    <p>
+                        Sports fans across the city are preparing for upcoming
+                        championship events and playoff competitions.
+                    </p>
+
+                    <p>
+                        Stadium attendance and merchandise sales continue to
+                        increase as excitement grows throughout New York.
+                    </p>
+
+                    <p>
+                        Tourism experts predict strong economic activity during
+                        the sports season.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL 5 -->
+
+    <div class="modal fade"
+        id="newsModal5"
+        tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content bg-dark text-light border-0">
+
+                <div class="modal-header border-secondary">
+
+                    <h5 class="modal-title">
+                        Universities Launch AI Research Programs
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <img src="./images/newyork 5.jpg">
+                        class="img-fluid rounded mb-4"
+                        alt="Education">
+
+                    <p>
+                        Universities across New York are investing heavily in
+                        artificial intelligence education and research.
+                    </p>
+
+                    <p>
+                        New programs focus on robotics, machine learning, and
+                        cybersecurity to prepare students for future careers.
+                    </p>
+
+                    <p>
+                        Academic experts believe these initiatives will boost
+                        global innovation and research partnerships.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL 6 -->
+
+    <div class="modal fade"
+        id="newsModal6"
+        tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content bg-dark text-light border-0">
+
+                <div class="modal-header border-secondary">
+
+                    <h5 class="modal-title">
+                        Broadway Events Attract Global Visitors
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <img src="./images/newyork6.jpg"
+                        class="img-fluid rounded mb-4"
+                        alt="Culture">
+
+                    <p>
+                        Broadway theatres and cultural festivals are attracting
+                        visitors from around the world back to New York City.
+                    </p>
+
+                    <p>
+                        Tourism activity continues to rise with increasing
+                        attendance at concerts, theatre shows, and live events.
+                    </p>
+
+                    <p>
+                        Cultural organizations are planning additional festivals
+                        and international performances throughout the year.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-top">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <h5>Quick Links</h5>
+
+                    <ul class="footer-list">
+
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="index.html">World</a></li>
+                        <li><a href="#">Sports</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Information</h5>
+
+                    <ul class="footer-list">
+
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Follow Us</h5>
+
+                    <div class="social-group">
+
+                          <a href="https://www.facebook.com/">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/feed/">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom text-center">
+
+            <div class="container">
+
+                <p>
+                    © 2026 DNBC Global News Network — All Rights Reserved
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

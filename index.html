@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DNBC Global News</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+
+        <div class="header-main">
+
+            <div class="container">
+
+                <div class="row align-items-center gy-3">
+
+                    <div class="col-lg-6 text-lg-start text-center">
+
+                        <div class="logo-area">
+
+                            <h1 class="logo-text">DNBC</h1>
+
+                            <p class="tagline">Global News Network</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6 d-flex justify-content-lg-end justify-content-center">
+
+                        <div class="search-bar">
+
+                            <i class="fas fa-search search-icon"></i>
+
+                            <input type="text" placeholder="Search breaking news...">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= NAVBAR ================= -->
+
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+
+            <div class="container">
+
+                <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbar">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbar">
+
+                    <ul class="navbar-nav mx-auto gap-lg-3">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="home.html">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">World News</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Sports</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="bussiness.html">Business</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle"
+                                href="#"
+                                id="citiesDropdown"
+                                role="button"
+                                data-bs-toggle="dropdown">
+
+                                Top Cities
+
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-dark">
+
+                                <li>
+                                    <a class="dropdown-item" href="newyork.html">
+                                        New York
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="london.html">
+                                        London
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="tokyo.html">
+                                        Tokyo
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="dubai.html">
+                                        Dubai
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="paris.html">
+                                        Paris
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="login.html">
+                                Login
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= WORLD NEWS ================= -->
+
+    <section class="world-news-section">
+
+        <div class="container">
+
+            <div class="section-title text-center">
+
+                <h2>
+                    <i class="fa-solid fa-earth-africa"></i>
+                    World News
+                </h2>
+
+                <p>
+                    Latest international headlines and breaking stories
+                </p>
+
+            </div>
+
+            <!-- ================= CAROUSEL ================= -->
+
+            <div id="newsCarousel"
+                class="carousel slide"
+                data-bs-ride="carousel"
+                data-bs-interval="3500">
+
+                <div class="carousel-inner">
+
+                    <!-- ================= SLIDE 1 ================= -->
+
+                    <div class="carousel-item active">
+
+                        <div class="row g-4">
+
+                            <!-- MAIN NEWS -->
+
+                            <div class="col-lg-7">
+
+                                <div class="main-news-card"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Global Climate Summit"
+
+                                    data-image="./images/world news slide 1.jpg"
+
+                                    data-category="Climate"
+
+                      
+
+                                    data-content="World leaders gathered at the Global Climate Summit to discuss renewable energy, sustainability, and international climate agreements. Experts emphasized reducing carbon emissions and investing in green technology.">
+
+                                    <img class="w-100"
+                                        src="./images/world news slide 1.jpg"
+                                        alt="Climate News">
+
+                                    <div class="news-overlay">
+
+                                        <h3>Global Climate Summit</h3>
+
+                                        <p>
+                                            Leaders discuss renewable energy and global climate policies.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- SIDE NEWS -->
+
+                            <div class="col-lg-5">
+
+                                <!-- CARD 1 -->
+
+                                <div class="small-news-card d-flex gap-2 mb-3"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="AI Innovations"
+
+                                    data-image="./images/side news1.jpg"
+
+                                    data-category="Technology"
+
+                              
+
+                                    data-content="Artificial Intelligence is transforming industries through automation, machine learning, and smart systems that improve productivity worldwide.">
+
+                                    <img src="./images/side news1.jpg">
+
+                                    <div>
+
+                                        <h6>AI Innovations</h6>
+
+                                        <small>
+                                            Technology reshaping industries
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- CARD 2 -->
+
+                                <div class="small-news-card d-flex gap-2 mb-3"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Stock Market Rise"
+
+                                    data-image="./images/side news 2.jpg"
+
+                                    data-category="Business"
+
+
+                                    data-content="Global stock markets continue rising as investors respond positively to economic recovery plans and international trade growth.">
+
+                                    <img src="./images/side news 2.jpg">
+
+                                    <div>
+
+                                        <h6>Stock Market Rise</h6>
+
+                                        <small>
+                                            Global economy recovery continues
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- CARD 3 -->
+
+                                <div class="small-news-card d-flex gap-2 mb-3"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Sports Championship"
+
+                                    data-image="./images/side news 3.jpg"
+
+                                    data-category="Sports"
+
+                           
+
+                                    data-content="Fans around the world celebrate exciting championship matches as teams compete for major international titles.">
+
+                                    <img src="./images/side news 3.jpg">
+
+                                    <div>
+
+                                        <h6>Sports Championship</h6>
+
+                                        <small>
+                                            Historic finals worldwide
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- CARD 4 -->
+
+                                <div class="small-news-card d-flex gap-2 mb-3"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Healthcare Innovation"
+
+                                    data-image="./images/health.avif"
+
+                                    data-category="Health"
+
+                      
+
+                                    data-content="Scientists announced major medical breakthroughs including new vaccines and advanced healthcare technologies improving patient care.">
+
+                                    <img src="./images/health.avif">
+
+                                    <div>
+
+                                        <h6>Healthcare Innovation</h6>
+
+                                        <small>
+                                            New vaccine shows promising results
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- CARD 5 -->
+
+                                <div class="small-news-card d-flex gap-2 mb-3"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Artificial Intelligence Breakthrough"
+
+                                    data-image="./images/side news 5.jpg"
+
+                                    data-category="AI"
+
+                           
+
+                                    data-content="Researchers introduced advanced AI systems capable of solving complex reasoning tasks and improving automation technologies.">
+
+                                    <img src="./images/side news 5.jpg">
+
+                                    <div>
+
+                                        <h6>Artificial Intelligence Breakthrough</h6>
+
+                                        <small>
+                                            AI systems now reaching human-level reasoning tasks
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ================= SLIDE 2 ================= -->
+
+                    <div class="carousel-item">
+
+                        <div class="row g-4">
+
+                            <!-- MAIN NEWS -->
+
+                            <div class="col-lg-7">
+
+                                <div class="main-news-card"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Technology Revolution"
+
+                                    data-image="./images/slide 2.jpg"
+
+                                    data-category="Technology"
+
+                              
+
+                                    data-content="AI and robotics continue reshaping industries globally with innovations in automation, transportation, and digital infrastructure.">
+
+                                    <img class="w-100"
+                                        src="./images/slide 2.jpg"
+                                        alt="Technology">
+
+                                    <div class="news-overlay">
+
+                                        <h3>Technology Revolution</h3>
+
+                                        <p>
+                                            AI and robotics shaping the future of industries.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- SIDE NEWS -->
+
+                            <div class="col-lg-5">
+
+                                <div class="small-news-card d-flex gap-2 mb-3"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Weather Alert"
+
+                                    data-image="./images/side news 6.jpg"
+
+                                    data-category="Weather"
+
+                            
+
+                                    data-content="Heavy storms and strong winds are affecting multiple regions as meteorologists issue severe weather warnings.">
+
+                                    <img src="./images/side news 6.jpg">
+
+                                    <div>
+
+                                        <h6>Weather Alert</h6>
+
+                                        <small>
+                                            Storm warnings in multiple regions
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="small-news-card d-flex gap-2 mb-3"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Global Business"
+
+                                    data-image="./images/side news 7.jpg"
+
+                                    data-category="Business"
+
+
+                                    data-content="International trade partnerships continue expanding as companies strengthen global economic cooperation and investments.">
+
+                                    <img src="./images/side news 7.jpg">
+
+                                    <div>
+
+                                        <h6>Global Business</h6>
+
+                                        <small>
+                                            International trade expanding
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="small-news-card d-flex gap-2 mb-3"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Football Finals"
+
+                                    data-image="./images/side news8.jpg"
+
+                                    data-category="Sports"
+
+                            
+
+                                    data-content="Exciting football finals attracted millions of viewers as top teams competed in one of the year's biggest sporting events.">
+
+                                    <img src="./images/side news8.jpg">
+
+                                    <div>
+
+                                        <h6>Football Finals</h6>
+
+                                        <small>
+                                            Fans celebrate victory
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="small-news-card d-flex gap-2 mb-3"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Stock Market Surge"
+
+                                    data-image="./images/side news 9.jpg"
+
+                                    data-category="Finance"
+                               
+
+                                    data-content="Financial markets surged to record highs following strong economic reports and increased investor confidence.">
+
+                                    <img src="./images/side news 9.jpg">
+
+                                    <div>
+
+                                        <h6>Stock Market Surge</h6>
+
+                                        <small>
+                                            Global markets hit record highs
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="small-news-card d-flex gap-2 mb-3"
+
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#newsModal"
+
+                                    data-title="Space Exploration Update"
+
+                                    data-image="./images/side news 10.jpg"
+
+                                    data-category="Science"
+
+                             
+
+                                    data-content="Scientists revealed new discoveries from Mars missions, providing important insights into planetary exploration and future space missions.">
+
+                                    <img src="./images/side news 10.jpg">
+
+                                    <div>
+
+                                        <h6>Space Exploration Update</h6>
+
+                                        <small>
+                                            New discoveries from Mars mission
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= CONTROLS ================= -->
+
+                <button class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#newsCarousel"
+                    data-bs-slide="prev">
+
+                    <span class="carousel-control-prev-icon"></span>
+
+                </button>
+
+                <button class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#newsCarousel"
+                    data-bs-slide="next">
+
+                    <span class="carousel-control-next-icon"></span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= NEWS MODAL ================= -->
+
+   
+    <div class="modal fade" id="newsModal" tabindex="-1">
+
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+
+                <!-- IMAGE HEADER -->
+                <div class="position-relative">
+
+                    <img id="modalNewsImage"
+                        src=""
+                        class="w-100"
+                        style="height:420px; object-fit:cover;">
+
+                    <div class="position-absolute top-0 start-0 w-100 h-100"
+                        style="background:linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2));">
+
+                        <div class="position-absolute bottom-0 p-4 text-white">
+
+                            <span class="badge bg-danger px-3 py-2 mb-2"
+                                id="modalNewsCategory"></span>
+
+                            <h2 class="fw-bold" id="modalNewsTitle"></h2>
+
+                            <div class="d-flex gap-3 small mt-2">
+
+                                <span id="modalNewsDate"></span>
+
+                                <span>
+                                    <i class="fa-solid fa-clock"></i> 6 min read
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                        class="btn-close btn-close-white position-absolute top-0 end-0 m-3"
+                        data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body p-4">
+
+                    <div class="row g-4">
+
+                        <!-- MAIN STORY -->
+                        <div class="col-lg-8">
+
+                            <h5 class="fw-bold mb-3" id="modalHeadline"></h5>
+
+                            <p class="text-secondary lh-lg" id="modalNewsContent"></p>
+
+                            <hr>
+
+                            <h6 class="fw-bold">Key Developments</h6>
+
+                            <ul class="list-group list-group-flush">
+
+                                <li class="list-group-item">Global situation under continuous monitoring.</li>
+                                <li class="list-group-item">Experts analyzing long-term impact.</li>
+                                <li class="list-group-item">More updates expected soon.</li>
+
+                            </ul>
+
+                        </div>
+
+                        <!-- SIDE INFO -->
+                        <div class="col-lg-4">
+
+                            <div class="bg-light p-4 rounded-4 shadow-sm">
+
+                                <h6 class="fw-bold mb-3">Live Info</h6>
+
+                                <p><strong>Source:</strong> DNBC Global Desk</p>
+                                <p><strong>Category:</strong> <span id="sideCategory"></span></p>
+                                <p><strong>Status:</strong> Breaking</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-top">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <h5>Quick Links</h5>
+
+                    <ul class="footer-list">
+
+                        <li><a href="index.html">World</a></li>
+                        <li><a href="bussiness.html">Business</a></li>
+                        <li><a href="#">Sports</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Information</h5>
+
+                    <ul class="footer-list">
+
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Follow Us</h5>
+
+                    <div class="social-group">
+
+                        <a href="https://www.facebook.com/">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/feed/">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom text-center">
+
+            <div class="container">
+
+                <p>
+                    © 2026 DNBC Global News Network — All Rights Reserved
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- ================= LOGIN SIGNUP MODAL ================= -->
+
+    <div class="modal fade" id="authModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content p-3">
+
+                <h4 class="text-center mb-3" id="formTitle">
+                    Login
+                </h4>
+
+                <!-- LOGIN -->
+
+                <div id="loginBox">
+
+                    <input type="email"
+                        id="loginEmail"
+                        class="form-control mb-2"
+                        placeholder="Email">
+
+                    <input type="password"
+                        id="loginPassword"
+                        class="form-control mb-2"
+                        placeholder="Password">
+
+                    <button class="btn btn-danger w-100"
+                        id="loginBtn">
+
+                        Login
+
+                    </button>
+
+                    <p class="text-center mt-2">
+
+                        New user?
+
+                        <a href="#" id="showSignup">
+                            Sign up
+                        </a>
+
+                    </p>
+
+                </div>
+
+                <!-- SIGNUP -->
+
+                <div id="signupBox" style="display:none;">
+
+                    <input type="text"
+                        id="signupName"
+                        class="form-control mb-2"
+                        placeholder="Full Name">
+
+                    <input type="email"
+                        id="signupEmail"
+                        class="form-control mb-2"
+                        placeholder="Email">
+
+                    <input type="password"
+                        id="signupPassword"
+                        class="form-control mb-2"
+                        placeholder="Password">
+
+                    <button class="btn btn-danger w-100"
+                        id="signupBtn">
+
+                        Create Account
+
+                    </button>
+
+                    <p class="text-center mt-2">
+
+                        Already have account?
+
+                        <a href="#" id="showLogin">
+                            Login
+                        </a>
+
+                    </p>
+
+                </div>
+
+                <div id="msg"
+                    class="mt-2 text-center">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+
+const newsModal = document.getElementById('newsModal');
+
+newsModal.addEventListener('show.bs.modal', function (event) {
+
+    const card = event.relatedTarget;
+
+    const title = card.getAttribute('data-title');
+    const image = card.getAttribute('data-image');
+    const category = card.getAttribute('data-category');
+    const content = card.getAttribute('data-content');
+
+    const date = new Date().toDateString();
+
+    let headline = "";
+    let fullStory = "";
+
+    // ================= GLOBAL CLIMATE SUMMIT =================
+
+    if (title === "Global Climate Summit") {
+
+        headline = "World leaders intensify commitments as climate crisis reaches critical stage.";
+
+        fullStory =
+            "The Global Climate Summit brought together leaders from over 100 countries to address the accelerating impacts of climate change. Discussions centered on rising global temperatures, extreme weather events, and the urgent need to reduce greenhouse gas emissions.\n\n" +
+
+            "Several nations announced updated carbon neutrality targets, aiming to transition toward renewable energy sources such as solar, wind, and hydroelectric power. Financial commitments were also made to support developing countries that are most vulnerable to climate disasters.\n\n" +
+
+            "Environmental experts warned that without immediate and coordinated global action, climate-related damage could become irreversible within the next few decades. The summit concluded with a renewed pledge for international cooperation and long-term sustainability policies.";
+
+    }
+
+    // ================= AI INNOVATIONS =================
+
+    else if (title === "AI Innovations") {
+
+        headline = "Artificial Intelligence transforms global industries at unprecedented speed.";
+
+        fullStory =
+            "Artificial Intelligence continues to reshape modern industries, with rapid advancements in machine learning, natural language processing, and automation technologies. Companies across healthcare, finance, education, and transportation are integrating AI systems to improve efficiency and decision-making.\n\n" +
+
+            "In healthcare, AI-powered diagnostic tools are helping doctors detect diseases earlier and more accurately. In finance, algorithms are being used to predict market trends and detect fraud patterns. Educational platforms are adopting AI to personalize learning experiences for students worldwide.\n\n" +
+
+            "However, experts caution that the rise of AI also brings challenges, including job displacement, ethical concerns, and data privacy risks. Governments are now working on regulatory frameworks to ensure responsible development and use of artificial intelligence technologies.";
+
+    }
+
+    // ================= STOCK MARKET =================
+
+    else if (title === "Stock Market Rise") {
+
+        headline = "Global markets surge as investor confidence strengthens across major economies.";
+
+        fullStory =
+            "Global stock markets experienced a significant rise this week, driven by stronger-than-expected economic data and improved investor sentiment. Major indices across the United States, Europe, and Asia recorded gains as companies reported higher-than-forecast earnings.\n\n" +
+
+            "Analysts attribute this growth to declining inflation rates, stable interest policies, and increased consumer spending. Technology and energy sectors showed particularly strong performance, contributing heavily to overall market gains.\n\n" +
+
+            "Despite the positive outlook, financial experts remain cautious, warning that geopolitical tensions, supply chain disruptions, and potential interest rate changes could impact future market stability.";
+
+    }
+
+    // ================= SPORTS =================
+
+    else if (title === "Sports Championship") {
+
+        headline = "Historic championship delivers unforgettable moments and record-breaking performances.";
+
+        fullStory =
+            "The international sports championship concluded with thrilling matches that captivated millions of viewers worldwide. Teams demonstrated exceptional skill, determination, and sportsmanship throughout the tournament.\n\n" +
+
+            "Several matches went into extra time, creating dramatic finishes that kept fans on the edge of their seats. Athletes broke multiple records, showcasing the highest level of competition seen in recent years.\n\n" +
+
+            "Sports analysts praised the organization of the event and the global unity it inspired, highlighting how sports continue to bring together people from different cultures and backgrounds.";
+
+    }
+
+    // ================= DEFAULT =================
+
+    else {
+
+        headline = "Breaking international developments continue under global monitoring.";
+
+        fullStory =
+            content + "\n\n" +
+            "Authorities and experts are closely monitoring the situation, and additional verified updates are expected as more information becomes available from official sources and field reports.";
+
+    }
+
+    // ================= UPDATE MODAL =================
+
+    document.getElementById('modalNewsTitle').innerText = title;
+    document.getElementById('modalNewsImage').src = image;
+    document.getElementById('modalNewsCategory').innerText = category;
+    document.getElementById('sideCategory').innerText = category;
+    document.getElementById('modalNewsDate').innerText = date;
+    document.getElementById('modalHeadline').innerText = headline;
+    document.getElementById('modalNewsContent').innerText = fullStory;
+
+});
+
+</script>
+    </script>
+</body>
+
+</html>

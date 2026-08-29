@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DNBC Contact</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-navy: #001a33;
+            --secondary-navy: #06284d;
+            --accent-blue: #00c3ff;
+            --white: #ffffff;
+            --silver: #dbe3ea;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            overflow-x: hidden;
+        }
+
+        /* ================= HEADER ================= */
+
+        .site-header {
+            width: 100%;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.6),
+                    rgba(0, 0, 0, 0.6)),
+                url("./img.jpg");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .header-main {
+            padding: 30px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-text {
+            font-size: 64px;
+            font-weight: 900;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            color: white;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* ================= SEARCH ================= */
+
+        .search-bar {
+            width: 100%;
+            max-width: 360px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+        }
+
+        .search-icon {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,
+                    var(--accent-blue),
+                    #0a6cc2);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .search-bar input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 0 20px 0 55px;
+            color: white;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .custom-navbar {
+            background: var(--primary-navy);
+            padding: 12px 0;
+        }
+
+        .navbar-nav {
+            gap: 10px;
+        }
+
+        .navbar-nav .nav-link {
+            color: white;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background: rgb(3, 37, 54);
+            color: var(--accent-blue);
+        }
+
+        /* ================= CONTACT SECTION ================= */
+
+        .contact-section {
+            padding: 70px 20px;
+        }
+
+        .contact-wrapper {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.12);
+            background: white;
+        }
+
+        /* LEFT SIDE */
+
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg,
+                    #001a33,
+                    #0a2f58);
+
+            color: white;
+            padding: 70px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-panel h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .left-panel p {
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 35px;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .contact-info i {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--accent-blue);
+        }
+
+        /* RIGHT SIDE */
+
+        .right-panel {
+            flex: 1;
+            padding: 60px 45px;
+        }
+
+        .form-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            color: #6b7280;
+            margin-bottom: 35px;
+        }
+
+        .input-group-custom {
+            margin-bottom: 24px;
+        }
+
+        .input-group-custom label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #001a33;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box i {
+            position: absolute;
+            top: 50%;
+            left: 16px;
+            transform: translateY(-50%);
+            color: #001a33;
+        }
+
+        .input-box textarea+i {
+            top: 22px;
+            transform: none;
+        }
+
+        .input-box input,
+        .input-box textarea {
+            width: 100%;
+            border: 1px solid #d6dde6;
+            border-radius: 14px;
+            padding: 15px 18px 15px 50px;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .input-box textarea {
+            min-height: 150px;
+            resize: none;
+        }
+
+        .input-box input:focus,
+        .input-box textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 12px rgba(0, 195, 255, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,
+                    var(--accent-blue),
+                    #082d57);
+
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 195, 255, 0.35);
+        }
+
+        /* ================= FOOTER ================= */
+
+        .site-footer {
+            margin-top: 60px;
+            background: linear-gradient(135deg,
+                    #031224,
+                    #0c325e);
+
+            color: #dbe3ea;
+        }
+
+        .footer-top {
+            padding: 60px 0 50px;
+        }
+
+        .site-footer h5 {
+            color: white;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .footer-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-list li {
+            margin-bottom: 10px;
+        }
+
+        .footer-list li a {
+            color: #d6d6d6;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-list li a:hover {
+            color: var(--accent-blue);
+            padding-left: 5px;
+        }
+
+        .social-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-group a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .social-group a:hover {
+            background: var(--accent-blue);
+            color: #001a33;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            background: #020d1c;
+            padding: 16px 0;
+            text-align: center;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:992px) {
+
+            .contact-wrapper {
+                flex-direction: column;
+            }
+
+            .header-main {
+                text-align: center;
+            }
+
+            .search-bar {
+                margin: auto;
+            }
+
+            .navbar-nav {
+                padding-top: 15px;
+                text-align: center;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .logo-text {
+                font-size: 42px;
+            }
+
+            .left-panel,
+            .right-panel {
+                padding: 45px 30px;
+            }
+
+            .left-panel h2 {
+                font-size: 34px;
+            }
+        }
+
+        @media(max-width:576px) {
+
+            .logo-text {
+                font-size: 34px;
+            }
+
+            .form-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+
+        <div class="header-main">
+
+            <div class="container">
+
+                <div class="header-content">
+
+                    <div>
+
+                        <h1 class="logo-text">DNBC</h1>
+
+                        <p class="tagline">Global News Network</p>
+
+                    </div>
+
+                    <div class="search-bar">
+
+                        <div class="search-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+
+                        <input type="text"
+                            placeholder="Search breaking news...">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+
+        <div class="container">
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navMenu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                id="navMenu">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">World</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="business.html">Business</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Sports</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Contact</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedback.html">Feedback</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= CONTACT SECTION ================= -->
+
+    <section class="contact-section">
+
+        <div class="contact-wrapper">
+
+            <!-- LEFT PANEL -->
+
+            <div class="left-panel">
+
+                <h2>CONTACT DNBC</h2>
+
+                <p>
+                    Have questions, business inquiries, or breaking news tips?
+                    Contact the DNBC team and we will respond as quickly as possible.
+                </p>
+
+                <div class="contact-info">
+
+                    <div>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Karachi, Pakistan
+                    </div>
+
+                    <div>
+                        <i class="fas fa-envelope"></i>
+                        contact@dnbcnews.com
+                    </div>
+
+                    <div>
+                        <i class="fas fa-phone"></i>
+                        +92 300 1234567
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+
+            <div class="right-panel">
+
+                <h3 class="form-title">Get In Touch</h3>
+
+                <p class="form-subtitle">
+                    Send your message and our support team will contact you soon.
+                </p>
+
+                <form id="contactForm">
+
+                    <div class="input-group-custom">
+
+                        <label>Full Name</label>
+
+                        <div class="input-box">
+
+                            <i class="fas fa-user"></i>
+
+                            <input type="text"
+                                id="name"
+                                placeholder="Enter your full name"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-group-custom">
+
+                        <label>Email Address</label>
+
+                        <div class="input-box">
+
+                            <i class="fas fa-envelope"></i>
+
+                            <input type="email"
+                                id="email"
+                                placeholder="Enter your email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-group-custom">
+
+                        <label>Subject</label>
+
+                        <div class="input-box">
+
+                            <i class="fas fa-pen"></i>
+
+                            <input type="text"
+                                id="subject"
+                                placeholder="Enter subject"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-group-custom">
+
+                        <label>Your Message</label>
+
+                        <div class="input-box">
+
+                            <i class="fas fa-comment"></i>
+
+                            <textarea id="message"
+                                placeholder="Write your message here..."
+                                required></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                        class="submit-btn">
+
+                        Send Message
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-top">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <h5>Quick Links</h5>
+
+                    <ul class="footer-list">
+
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="index.html">World</a></li>
+                        <li><a href="#">Sports</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Information</h5>
+
+                    <ul class="footer-list">
+
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Follow Us</h5>
+
+                    <div class="social-group">
+
+                        <a href="https://www.facebook.com/">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <p>
+                    © 2026 DNBC Global News Network — All Rights Reserved
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ================= VALIDATION ================= -->
+
+    <script>
+
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            // INPUT VALUES
+
+            const name = document.getElementById("name").value.trim();
+
+            const email = document.getElementById("email").value.trim();
+
+            const subject = document.getElementById("subject").value.trim();
+
+            const message = document.getElementById("message").value.trim();
+
+            // REGEX
+
+            const nameRegex = /^[A-Za-z\s]{3,40}$/;
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+            const subjectRegex = /^[A-Za-z0-9\s.,!?]{5,60}$/;
+
+            const messageRegex = /^.{15,500}$/;
+
+            // VALIDATION
+
+            if (!nameRegex.test(name)) {
+
+                alert("Name must contain only letters and spaces (3-40 characters).");
+
+                return;
+            }
+
+            if (!emailRegex.test(email)) {
+
+                alert("Please enter a valid email address.");
+
+                return;
+            }
+
+            if (!subjectRegex.test(subject)) {
+
+                alert("Subject must be between 5 and 60 characters.");
+
+                return;
+            }
+
+            if (!messageRegex.test(message)) {
+
+                alert("Message must be between 15 and 500 characters.");
+
+                return;
+            }
+
+            // SUCCESS
+
+            alert("Your message has been sent successfully!");
+
+            this.reset();
+
+        });
+
+    </script>
+
+</body>
+
+</html>

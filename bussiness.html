@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNBC Business News</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+
+    <style>
+        :root {
+            --primary-navy: #001a33;
+            --secondary-navy: #06284d;
+            --accent-blue: #00c3ff;
+            --white: #ffffff;
+            --silver: #dbe3ea;
+            --soft-bg: #f5f7fb;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ================= GLOBAL ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow-x: hidden;
+            font-family: "Segoe UI", sans-serif;
+            background: var(--soft-bg);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .site-header {
+
+            position: relative;
+            top: 0;
+            z-index: 9999;
+
+            background:
+                linear-gradient(rgba(32, 32, 32, 0.55),
+                    rgba(0, 0, 0, 0.55)),
+
+                url('https://i.pinimg.com/1200x/73/55/73/73557310127ea42f0974d46ca5ec3e53.jpg');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* HEADER TOP */
+
+        .header-main {
+            padding: 24px 0 18px;
+        }
+
+        /* LOGO */
+
+        .logo-area {
+            position: relative;
+        }
+
+        .logo-text {
+            color: #fff;
+
+            font-size: 62px;
+
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            line-height: 1;
+
+            margin-bottom: 5px;
+
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .tagline {
+            color: #dce6f2;
+
+            font-size: 15px;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 0;
+        }
+
+        /* ================= SEARCH BAR ================= */
+
+        .search-bar {
+
+            position: relative;
+
+            width: 100%;
+            max-width: 430px;
+
+            height: 52px;
+
+            background: #fff;
+
+            border-radius: 50px;
+
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+
+            transition: 0.3s ease;
+        }
+
+        .search-bar:hover {
+            transform: translateY(-2px);
+        }
+
+        .search-bar input {
+
+            width: 100%;
+            height: 100%;
+
+            border: none;
+            outline: none;
+
+            padding-left: 68px;
+            padding-right: 18px;
+
+            font-size: 15px;
+
+            color: #333;
+        }
+
+        .search-bar input::placeholder {
+            color: #888;
+        }
+
+        .search-icon {
+
+            position: absolute;
+
+            left: 8px;
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: linear-gradient(135deg, #00c3ff, #0077ff);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #fff;
+
+            font-size: 14px;
+        }
+
+        .search-bar:focus-within {
+            box-shadow: 0 0 0 4px rgba(0, 195, 255, 0.2);
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .custom-navbar {
+
+            background: #001a33;
+
+            padding: 12px 0;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-toggler {
+            border: none;
+            box-shadow: none !important;
+        }
+
+        /* NAV LINKS */
+
+        .navbar-nav .nav-link {
+
+            color: #fff !important;
+
+            font-weight: 600;
+
+            padding: 10px 18px !important;
+
+            border-radius: 30px;
+
+            transition: 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+
+            background: rgba(0, 195, 255, 0.15);
+
+            color: #00c3ff !important;
+
+            transform: translateY(-2px);
+        }
+
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:992px) {
+
+            .header-main {
+                text-align: center;
+            }
+
+            .search-bar {
+                margin: auto;
+                margin-top: 20px;
+            }
+
+            .navbar-nav {
+                padding-top: 15px;
+                text-align: center;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .logo-text {
+                font-size: 44px;
+            }
+
+            .tagline {
+                font-size: 13px;
+            }
+
+            .search-bar {
+                max-width: 100%;
+                height: 48px;
+            }
+
+            .search-icon {
+                width: 34px;
+                height: 34px;
+            }
+        }
+
+        /* Dropdown Styling */
+
+        .dropdown-menu {
+            background: #111;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 0;
+        }
+
+        .dropdown-item {
+            color: #fff;
+            padding: 10px 20px;
+            transition: 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: #0b2658;
+            color: #fff;
+        }
+
+        .navbar .dropdown-toggle::after {
+            margin-left: 6px;
+        }
+
+        /* ================= TITLE ================= */
+
+        .news-title {
+            text-align: center;
+            margin: 40px 0 25px;
+        }
+
+        .news-title h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #111;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+
+
+        .news-title p {
+            color: #131313;
+            font-size: 17px;
+        }
+
+        /* ================= GRID FIX ================= */
+
+        .news-wrapper {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .news-container {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            width: 100%;
+        }
+
+        .news-container {
+            display: grid !important;
+        }
+
+        /* ================= CARD ================= */
+
+        .news-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+            transition: 0.4s ease;
+            height: 100%;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(13, 110, 253, 0.15);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .news-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .news-content {
+            padding: 18px;
+        }
+
+        .news-content span {
+            display: inline-block;
+            background: #0d6efd;
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .news-content h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .news-content p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:768px) {
+            .news-container {
+                grid-template-columns: 1fr;
+            }
+
+            .news-card img {
+                height: 180px;
+            }
+
+
+
+        }
+
+
+        .modal-content {
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .modal-body img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+        }
+
+        .modal-body p {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: #000000;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .modal-header {
+            border-bottom: 3px solid #000000;
+        }
+
+
+
+
+        /* ================= FOOTER ================= */
+
+        .site-footer {
+
+            text-align: center;
+            margin-top: auto;
+
+            background: linear-gradient(135deg,
+                    #031224,
+                    #0c325e);
+
+            color: #dbe3ea;
+        }
+
+        /* FOOTER TOP */
+
+        .footer-top {
+            padding: 60px 0 50px;
+        }
+
+        .site-footer h5 {
+            color: #fff;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        /* FOOTER LINKS */
+
+        .footer-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-list li {
+            margin-bottom: 10px;
+        }
+
+        .footer-list li a {
+            color: #d6d6d6;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .footer-list li a:hover {
+            color: #00c3ff;
+            padding-left: 4px;
+        }
+
+        /* SOCIAL ICONS */
+
+        .social-group {
+            margin-left: 70px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-group a {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            color: #fff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-decoration: none;
+
+            transition: 0.3s ease;
+        }
+
+        .social-group a:hover {
+            background: #00c3ff;
+            color: #001a33;
+
+            transform: translateY(-3px);
+        }
+
+        .footer-top .col-md-4:not(:last-child) {
+            position: relative;
+        }
+
+        .footer-top .col-md-4:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+
+            background: linear-gradient(to bottom,
+                    transparent,
+                    rgba(0, 195, 255, 0.8),
+                    transparent);
+
+            box-shadow:
+                0 0 10px rgba(0, 195, 255, 0.6),
+                0 0 20px rgba(0, 195, 255, 0.3);
+        }
+
+        /* FOOTER BOTTOM */
+
+        .footer-bottom {
+            background: #020d1c;
+
+            padding: 16px 0;
+
+            text-align: center;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:992px) {
+
+            .header-main {
+                text-align: center;
+            }
+
+            .search-bar {
+                margin: auto;
+                margin-top: 20px;
+            }
+
+            .main-news-card img {
+                height: 420px;
+            }
+
+            .navbar-nav {
+                padding-top: 15px;
+                text-align: center;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .logo-text {
+                font-size: 42px;
+            }
+
+            .tagline {
+                font-size: 13px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .main-news-card img {
+                height: 320px;
+            }
+
+            .news-overlay h3 {
+                font-size: 24px;
+            }
+
+            .small-news-card img {
+                width: 80px;
+                height: 65px;
+            }
+
+            .search-bar {
+                height: 48px;
+            }
+
+            .search-icon {
+                width: 34px;
+                height: 34px;
+            }
+        }
+
+        @media(max-width:576px) {
+
+            .logo-text {
+                font-size: 34px;
+            }
+
+            .news-overlay {
+                padding: 20px;
+            }
+
+            .news-overlay h3 {
+                font-size: 20px;
+            }
+
+            .news-overlay p {
+                font-size: 13px;
+            }
+
+            .small-news-card {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+
+        <div class="header-main">
+
+            <div class="container">
+
+                <div class="row align-items-center gy-3">
+
+                    <div class="col-lg-6 text-lg-start text-center">
+
+                        <div class="logo-area">
+
+                            <h1 class="logo-text">DNBC</h1>
+
+                            <p class="tagline">Global News Network</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6 d-flex justify-content-lg-end justify-content-center">
+
+                        <div class="search-bar">
+
+                            <i class="fas fa-search search-icon"></i>
+
+                            <input type="text" placeholder="Search breaking news...">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- NAVBAR -->
+
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+
+            <div class="container">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbar">
+
+                    <ul class="navbar-nav mx-auto gap-lg-3">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="home.html">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">World News</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Sports</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="bussiness.html">Business</a>
+                        </li>
+
+                        <!-- DROPDOWN -->
+
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle active" href="#" id="citiesDropdown" role="button"
+                                data-bs-toggle="dropdown">
+
+                                Top Cities
+
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-dark">
+
+                                <li>
+                                    <a class="dropdown-item active" href="newyork.html">
+
+                                        New York
+
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="london.html">
+
+                                        London
+
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="tokyo.html">
+                                        Tokyo
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="dubai.html">
+                                        Dubai
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="paris.html">
+                                        Paris
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <div class="news-wrapper">
+
+        <div class="news-title">
+            <h1>Business News</h1>
+            <p>Latest updates from global markets and industries</p>
+        </div>
+
+        <div class="news-container">
+
+            <div class="news-card" data-bs-toggle="modal" data-bs-target="#modal1">
+                <img
+                    src="./dubai images/pngtree-financial-planning-with-interest-rates-dividends-and-inflation-control-image_17056689.jpg">
+                <div class="news-content">
+                    <span>Finance</span>
+                    <h2>Global Market Growth</h2>
+                    <p>Global financial markets experienced a strong upward trend this week as investor confidence improved across major economies including the US, Europe, and Asia.</p>
+                </div>
+            </div>
+
+            <div class="news-card" data-bs-toggle="modal" data-bs-target="#modal2">
+                <img src="./dubai images/download (15)-Picsart-AiImageEnhancer.jfif">
+                <div class="news-content">
+                    <span>Startups</span>
+                    <h2>Startup Investment Boom</h2>
+                    <p>Startups are receiving record funding in AI and tech sectors.</p>
+                </div>
+            </div>
+
+            <div class="news-card" data-bs-toggle="modal" data-bs-target="#modal3">
+                <img src="./dubai images/stefan-stefancik-5p_7M5MP2Iw-unsplash.webp">
+                <div class="news-content">
+                    <span>Technology</span>
+                    <h2>Smart Office Technology</h2>
+                    <p>Companies are adopting smart tools for better productivity.</p>
+                </div>
+            </div>
+
+            <div class="news-card" data-bs-toggle="modal" data-bs-target="#modal4">
+                <img src="./dubai images/ryan-miglinczy-02n9_v-d1yY-unsplash.jpg">
+                <div class="news-content">
+                    <span>Banking</span>
+                    <h2>Digital Banking Expansion</h2>
+                    <p>Online banking usage continues to grow worldwide.</p>
+                </div>
+            </div>
+
+            <div class="news-card" data-bs-toggle="modal" data-bs-target="#modal5">
+                <img src="./dubai images/images (5)-Picsart-AiImageEnhancer.jfif">
+                <div class="news-content">
+                    <span>Management</span>
+                    <h2>Modern Team Management</h2>
+                    <p>Companies are improving leadership strategies and teamwork.</p>
+                </div>
+            </div>
+
+            <div class="news-card" data-bs-toggle="modal" data-bs-target="#modal6">
+                <img src="./dubai images/istockphoto-2237979998-612x612.webp">
+                <div class="news-content">
+                    <span>Economy</span>
+                    <h2>Smart Financial Planning</h2>
+                    <p>Experts recommend smart budgeting during economic changes.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= MODALS  ================= -->
+
+    <!-- MODAL 1 -->
+    <div class="modal fade" id="modal1" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-light text-light">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Global Market Growth</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <img
+                        src="./dubai images/pngtree-financial-planning-with-interest-rates-dividends-and-inflation-control-image_17056689.jpg">
+                    <p>Global financial markets experienced a strong upward trend this week as investor confidence improved across major economies including the US, Europe, and Asia. The rise was driven by better-than-expected corporate earnings reports, easing inflation concerns, and positive economic indicators from central banks. Technology and energy sectors led the gains, while analysts suggest that continued stability in interest rates may further support market growth in the coming months. However, experts also warn that global markets remain sensitive to geopolitical tensions and policy changes..</p>
+                    <p>Experts believe this trend will continue in upcoming quarters.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2 -->
+    <div class="modal fade" id="modal2" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-light text-light">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Startup Investment Boom</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <img src="./dubai images/download (15)-Picsart-AiImageEnhancer.jfif">
+                    <p>The global startup ecosystem is witnessing a significant surge in investment activity, particularly in artificial intelligence, fintech, and automation sectors. Venture capital firms have increased funding rounds for early-stage companies focusing on scalable digital solutions. This boom is largely driven by rapid technological advancements and growing demand for AI-powered tools across industries. Experts believe this trend is reshaping the global innovation landscape, although concerns remain about overvaluation in certain high-growth startups.</p>
+                    <p>Venture capital firms are focusing on innovation-driven companies.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3 -->
+    <div class="modal fade" id="modal3" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-light text-light">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Smart Office Technology</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <img src="./dubai images/stefan-stefancik-5p_7M5MP2Iw-unsplash.webp">
+                    <p>Modern workplaces are undergoing a major transformation as companies increasingly adopt smart office technologies. AI-powered scheduling systems, cloud-based collaboration platforms, and automated workflow tools are becoming standard in corporate environments. These technologies are improving productivity, reducing operational costs, and enabling remote and hybrid work models. Industry analysts predict that smart office systems will become essential for business competitiveness in the next decade.</p>
+                    <p>Automation is becoming a key part of modern businesses.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4 -->
+    <div class="modal fade" id="modal4" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-light text-light">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Digital Banking Expansion</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <img src="./dubai images/ryan-miglinczy-02n9_v-d1yY-unsplash.jpg">
+                    <p>Digital banking continues to expand rapidly worldwide as customers shift toward mobile-first financial services. Banks are investing heavily in mobile apps, AI-driven customer support, and secure digital payment systems. Contactless transactions and online banking platforms are becoming the preferred choice for millions of users. Financial experts highlight that this shift is not only improving convenience but also increasing financial inclusion in developing regions..</p>
+                    <p>Cashless transactions are becoming the new standard.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5 -->
+    <div class="modal fade" id="modal5" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-light text-light">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Modern Team Management</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <img src="./dubai images/images (5)-Picsart-AiImageEnhancer.jfif">
+                    <p>Hybrid work models are improving productivity worldwide.</p>
+                    <p>Organizations across industries are redefining team management strategies by embracing hybrid work environments and digital collaboration tools. Companies are focusing on employee well-being, leadership development, and performance optimization. Modern HR practices now emphasize flexibility, communication, and mental health support. Experts suggest that these changes are improving workplace efficiency while also attracting younger talent into the corporate workforce.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 6 -->
+    <div class="modal fade" id="modal6" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-light text-light">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Smart Financial Planning</h5>
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <img src="./dubai images/istockphoto-2237979998-612x612.webp">
+                    <p>Experts recommend smart budgeting and diversified investments.</p>
+                    <p>Financial advisors are encouraging individuals and businesses to adopt smarter financial planning strategies in response to global economic uncertainty. This includes disciplined budgeting, diversified investment portfolios, and increased focus on emergency savings. Inflation and market volatility have made long-term financial planning more important than ever. Experts stress that financial literacy and risk management are key to maintaining stability in unpredictable economic conditions.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="site-footer">
+        <div class="container footer-top">
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-list">
+                        <li><a href="index.html">World</a></li>
+                        <li><a href="bussiness.html">Business</a></li>
+                        <li><a href="#">Sports</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Information</h5>
+                    <ul class="footer-list">
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Follow Us</h5>
+                    <div class="social-group">
+                        <a href="https://www.facebook.com/">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/feed/">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+            <div class="container">
+                <p>© 2026 DNBC Global News Network — All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</body>
+
+</html>
